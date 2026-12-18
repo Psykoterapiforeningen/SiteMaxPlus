@@ -1,0 +1,472 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Exact KDE Breeze Light & Dark palettes mirrored from SMaxPlus/src/app/AppSettings.cpp */
+:root {
+  color-scheme: light;
+  --breeze-window: #eff0f1;
+  --breeze-base: #fcfcfc;
+  --breeze-alt-base: #f7f7f7;
+  --breeze-button: #eff0f1;
+  --breeze-text: #232629;
+  --breeze-muted: #5f6972;
+  --breeze-disabled: #95a5a6;
+  --breeze-border: #bdc3c7;
+  --breeze-border-subtle: #d3dae3;
+  --breeze-highlight: #3daee9;
+  --breeze-highlight-hover: #2f9cd6;
+  --breeze-highlight-soft: rgba(61, 174, 233, 0.14);
+  --breeze-highlight-text: #fcfcfc;
+  --breeze-link: #2980b9;
+  --breeze-positive: #27ae60;
+  --breeze-warning: #f67400;
+  --breeze-negative: #da4453;
+  --breeze-code-bg: #f3f5f7;
+  --breeze-toolbar-bg: #e7e9eb;
+}
+
+html.dark {
+  color-scheme: dark;
+  --breeze-window: #2a2e32;
+  --breeze-base: #1b1e20;
+  --breeze-alt-base: #232629;
+  --breeze-button: #31363b;
+  --breeze-text: #fcfcfc;
+  --breeze-muted: #aeb6be;
+  --breeze-disabled: #7f8c8d;
+  --breeze-border: #4d5257;
+  --breeze-border-subtle: #3b4045;
+  --breeze-highlight: #3daee9;
+  --breeze-highlight-hover: #53baf0;
+  --breeze-highlight-soft: rgba(61, 174, 233, 0.2);
+  --breeze-highlight-text: #fcfcfc;
+  --breeze-link: #1d99f3;
+  --breeze-positive: #2ecc71;
+  --breeze-warning: #fdbc4b;
+  --breeze-negative: #ed1515;
+  --breeze-code-bg: #16181a;
+  --breeze-toolbar-bg: #25292d;
+}
+
+@layer base {
+  html {
+    background-color: var(--breeze-window);
+    color: var(--breeze-text);
+    font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--breeze-window);
+    color: var(--breeze-text);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: "Hack", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  a {
+    color: var(--breeze-link);
+  }
+
+  a:hover {
+    text-decoration-color: var(--breeze-highlight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--breeze-highlight);
+    outline-offset: 2px;
+  }
+}
+
+/* Breeze surface & control helpers (inside @layer components so Tailwind utilities like md:hidden always win) */
+@layer components {
+.breeze-header {
+  background-color: var(--breeze-alt-base);
+  border-bottom: 1px solid var(--breeze-border);
+}
+
+.breeze-footer {
+  background-color: var(--breeze-alt-base);
+  border-top: 1px solid var(--breeze-border);
+}
+
+.breeze-card {
+  background-color: var(--breeze-base);
+  border: 1px solid var(--breeze-border);
+  border-radius: 6px;
+}
+
+.breeze-card-alt {
+  background-color: var(--breeze-alt-base);
+  border: 1px solid var(--breeze-border-subtle);
+  border-radius: 6px;
+}
+
+.breeze-toolbar {
+  background-color: var(--breeze-toolbar-bg);
+  border-bottom: 1px solid var(--breeze-border);
+}
+
+.breeze-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--breeze-border);
+  background-color: var(--breeze-button);
+  color: var(--breeze-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.breeze-btn:hover {
+  border-color: var(--breeze-highlight);
+  background-color: var(--breeze-highlight-soft);
+}
+
+.breeze-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--breeze-highlight);
+  background-color: var(--breeze-highlight);
+  color: var(--breeze-highlight-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.breeze-btn-primary:hover {
+  background-color: var(--breeze-highlight-hover);
+  border-color: var(--breeze-highlight-hover);
+  color: var(--breeze-highlight-text);
+}
+
+.breeze-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 4px 4px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  color: var(--breeze-muted);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.breeze-tab:hover {
+  color: var(--breeze-text);
+  background-color: var(--breeze-highlight-soft);
+}
+
+.breeze-tab[aria-selected="true"] {
+  color: var(--breeze-text);
+  border-bottom-color: var(--breeze-highlight);
+  background-color: var(--breeze-base);
+}
+
+.breeze-nav-link {
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--breeze-text);
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.breeze-nav-link:hover {
+  background-color: var(--breeze-highlight-soft);
+}
+
+.breeze-nav-link[aria-current="page"] {
+  background-color: var(--breeze-highlight-soft);
+  color: var(--breeze-link);
+}
+
+.breeze-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--breeze-border);
+  background-color: var(--breeze-base);
+  color: var(--breeze-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.65rem;
+}
+
+.breeze-input {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--breeze-border);
+  background-color: var(--breeze-base);
+  color: var(--breeze-text);
+  font-size: 0.875rem;
+  padding: 0.4rem 0.65rem;
+}
+
+.breeze-input:focus {
+  outline: none;
+  border-color: var(--breeze-highlight);
+  box-shadow: 0 0 0 2px var(--breeze-highlight-soft);
+}
+
+.breeze-code-block {
+  position: relative;
+  border: 1px solid var(--breeze-border);
+  border-radius: 5px;
+  background-color: var(--breeze-code-bg);
+  overflow: hidden;
+}
+
+.breeze-code-block pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--breeze-text);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 4px;
+  border: 1px solid var(--breeze-border);
+  background-color: var(--breeze-base);
+  color: var(--breeze-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--breeze-highlight);
+  color: var(--breeze-text);
+}
+
+.copy-btn[data-copied="true"] {
+  border-color: var(--breeze-positive);
+  color: var(--breeze-positive);
+}
+
+/* Automatic Light/Dark screenshot swapping */
+.screenshot-light {
+  display: block;
+}
+
+.screenshot-dark {
+  display: none;
+}
+
+html.dark .screenshot-light {
+  display: none;
+}
+
+html.dark .screenshot-dark {
+  display: block;
+}
+
+/* HTMX subtle loading feedback */
+.htmx-indicator {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  opacity: 1;
+}
+
+/* Clean Breeze documentation typography */
+.prose-breeze {
+  color: var(--breeze-text);
+  line-height: 1.65;
+  font-size: 0.9375rem;
+}
+
+.prose-breeze h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--breeze-border);
+}
+
+.prose-breeze h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--breeze-border-subtle);
+  scroll-margin-top: 5rem;
+}
+
+.prose-breeze h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.prose-breeze h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  scroll-margin-top: 5rem;
+}
+
+.prose-breeze .heading-anchor {
+  margin-left: 0.35rem;
+  color: var(--breeze-disabled);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.prose-breeze h2:hover .heading-anchor,
+.prose-breeze h3:hover .heading-anchor,
+.prose-breeze h4:hover .heading-anchor,
+.prose-breeze .heading-anchor:focus {
+  opacity: 1;
+}
+
+.prose-breeze p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-breeze ul,
+.prose-breeze ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding-left: 1.5rem;
+}
+
+.prose-breeze ul {
+  list-style-type: disc;
+}
+
+.prose-breeze ol {
+  list-style-type: decimal;
+}
+
+.prose-breeze li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-breeze blockquote {
+  margin: 1rem 0;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid var(--breeze-highlight);
+  background-color: var(--breeze-alt-base);
+  border-radius: 0 4px 4px 0;
+  color: var(--breeze-muted);
+}
+
+.prose-breeze blockquote p {
+  margin: 0.25rem 0;
+}
+
+.prose-breeze hr {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--breeze-border-subtle);
+}
+
+.prose-breeze :not(pre) > code {
+  background-color: var(--breeze-code-bg);
+  border: 1px solid var(--breeze-border-subtle);
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  word-break: break-word;
+}
+
+.prose-breeze .breeze-code-block {
+  margin: 1rem 0;
+}
+
+.prose-breeze .table-wrap {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--breeze-border);
+  border-radius: 5px;
+}
+
+.prose-breeze table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.prose-breeze thead {
+  background-color: var(--breeze-alt-base);
+}
+
+.prose-breeze th,
+.prose-breeze td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--breeze-border-subtle);
+  vertical-align: top;
+}
+
+.prose-breeze th {
+  font-weight: 600;
+  border-bottom: 1px solid var(--breeze-border);
+}
+
+.prose-breeze tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose-breeze a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Subtle Breeze graph-paper backdrop for hero */
+.breeze-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--breeze-border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--breeze-border-subtle) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+}
