@@ -28,6 +28,18 @@ For offline local testing, point `SMAXPLUS_DOCS_DIR` at a local `SMaxPlus/docs/u
 SMAXPLUS_DOCS_DIR=/path/to/SMaxPlus/docs/user npm run build
 ```
 
+## GitHub Pages
+
+Pushes to `main` automatically build and deploy the site to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) using the custom domain in [`public/CNAME`](public/CNAME) (`smp.insanitysmp.dk`).
+
+Point DNS for `smp.insanitysmp.dk` with a `CNAME` record:
+
+| Type | Name | Target |
+| --- | --- | --- |
+| `CNAME` | `smp` | `psykoterapiforeningen.github.io` |
+
+Once DNS propagates, enable **Enforce HTTPS** in the repository's **Settings → Pages**.
+
 ## Self-Hosting (Nginx / Docker)
 
 ### Bare-metal Nginx
